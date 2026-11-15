@@ -10,7 +10,7 @@ button {
   font-size: 13pt;
   color: #cdd6f4;
   background-repeat: no-repeat;
-  background-position: center 30%;
+  background-position: center 20%;
   background-size: 20%;
   animation: gradient_f 10s ease-in infinite;
   transition:
@@ -64,4 +64,3 @@ button:hover {
 #hibernate:hover {
   background-image: image(url("./icons/hibernate-hover.png"));
 }
-
