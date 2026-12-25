@@ -1,1 +1,0 @@
-(term-alert :fetcher codeberg :repo "calliecameron/term-alert" :files (:defaults "setup"))

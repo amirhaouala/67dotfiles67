@@ -1,2 +1,0 @@
-(sphinx-frontend :fetcher github
-                 :repo "kostafey/sphinx-frontend")

@@ -1,3 +1,0 @@
-(ob-janet
- :fetcher codeberg
- :repo "zzkt/ob-janet")

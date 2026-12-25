@@ -1,3 +1,0 @@
-(single-window
- :fetcher github
- :repo "jamescherti/single-window.el")

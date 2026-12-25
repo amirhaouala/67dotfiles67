@@ -1,3 +1,0 @@
-(org-timegrid
- :fetcher github
- :repo "Gleek/org-timegrid")

@@ -1,1 +1,0 @@
-/home/humbleman/Builds/67/emacs/elpaca/sources/elfeed-goodies/elfeed-goodies-search-mode.el

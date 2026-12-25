@@ -1,3 +1,0 @@
-(cypher-ts-mode
- :fetcher codeberg
- :repo "nutcase/cypher-ts-mode")
