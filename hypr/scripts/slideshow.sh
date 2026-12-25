@@ -44,6 +44,7 @@ while true; do
 
   # Regenerate the wallust palette and retheme Hyprland from this wallpaper.
   "$wallust_bin" run -s "$wallpaper" >/dev/null 2>&1 || true
+  sh "$HOME/.cache/wallust/hypr-borders.sh" >/dev/null 2>&1 || true
 
   echo "[$(date +%H:%M:%S)] Set: $(basename "$wallpaper")"
 

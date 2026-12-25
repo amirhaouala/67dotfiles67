@@ -1,8 +1,18 @@
 #!/bin/sh
 # Applied to the running Hyprland session after wallust regenerates it.
-# Uses `hyprctl eval` because the Lua config parser rejects `hyprctl keyword`.
-# Active border: color10 averaged with color12 (wallust `blend`) -> color13,
-# 45deg gradient, ee alpha (matches ~/.config/hypr/look_and_feel.lua).
+# Sets Hyprland active border to a 2-color gradient and inactive border.
 
-hyprctl eval 'hl.config({ general = { col = { active_border = { colors = { "rgba({{color10 | saturate(1.0) | strip}}ee)", "rgba({{color13 | saturate(1.0) | strip}}ee)" }, angle = 45 } } } })' >/dev/null
-hyprctl eval 'hl.config({ general = { col = { inactive_border = "rgba({{color10 | blend(color12) | strip}}aa)" } } })' >/dev/null
+# Ensure HYPRLAND_INSTANCE_SIGNATURE points to a valid active Hyprland socket
+if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ] || [ ! -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock" ]; then
+    for s in "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/hypr/*/.socket.sock; do
+        if [ -S "$s" ]; then
+            sig=$(basename "$(dirname "$s")")
+            if HYPRLAND_INSTANCE_SIGNATURE="$sig" hyprctl instances >/dev/null 2>&1; then
+                export HYPRLAND_INSTANCE_SIGNATURE="$sig"
+                break
+            fi
+        fi
+    done
+fi
+
+hyprctl eval 'hl.config({ general = { col = { active_border = { colors = { "rgba({{color10 | saturate(1.0) | strip}}ee)", "rgba({{color13 | saturate(1.0) | strip}}ee)" }, angle = 45 }, inactive_border = "rgba({{color10 | blend(color12) | strip}}aa)" } } })' >/dev/null 2>&1

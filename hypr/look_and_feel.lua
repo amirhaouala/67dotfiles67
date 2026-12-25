@@ -2,6 +2,54 @@
 ---- LOOK AND FEEL ----
 -----------------------
 
+-- Load border colors from wallust configuration file
+local function load_wallust_borders()
+    local home = os.getenv("HOME") or ""
+    local f = io.open(home .. "/.config/hypr/wallust/wallust-hyprland.conf", "r")
+    if not f then return nil end
+    local vars = {}
+    for line in f:lines() do
+        local var, val = line:match("^%$([%w_]+)%s*=%s*(.-)%s*$")
+        if var and val then
+            vars[var] = val
+        end
+    end
+    f:close()
+
+    local function to_rgba(val, default_alpha)
+        if not val then return nil end
+        local hex = val:match("rgba?%((%x+)%)")
+        if hex then
+            if #hex == 6 then
+                return "rgba(" .. hex .. default_alpha .. ")"
+            elseif #hex == 8 then
+                return "rgba(" .. hex .. ")"
+            end
+        end
+        return val
+    end
+
+    local c1 = to_rgba(vars["active_border_1"], "ee")
+        or to_rgba(vars["color10"], "ee")
+        or "rgba(00B77Dee)"
+    local c2 = to_rgba(vars["active_border_2"], "ee")
+        or to_rgba(vars["color13"], "ee")
+        or to_rgba(vars["color12"], "ee")
+        or "rgba(802400ee)"
+    local c_in = to_rgba(vars["inactive_border"], "aa")
+        or to_rgba(vars["color10"], "aa")
+        or "rgba(93745Faa)"
+
+    return {
+        active = { c1, c2 },
+        inactive = c_in,
+    }
+end
+
+local wallust_borders = load_wallust_borders()
+local active_border_colors = wallust_borders and wallust_borders.active or { "rgba(00B77Dee)", "rgba(802400ee)" }
+local inactive_border_color = wallust_borders and wallust_borders.inactive or "rgba(93745Faa)"
+
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
@@ -11,8 +59,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(00B77Dee)", "rgba(802400ee)"}, angle = 45 },
-            inactive_border = "rgba(93745Faa)",
+            active_border   = { colors = active_border_colors, angle = 45 },
+            inactive_border = inactive_border_color,
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps

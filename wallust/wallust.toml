@@ -15,4 +15,4 @@ hypr-borders = { template = 'hypr-borders.sh', target = '~/.cache/wallust/hypr-b
 hyprland = { template = 'hyprland.conf', target = '~/.config/hypr/wallust/wallust-hyprland.conf' }
 
 [hooks]
-# hypr-borders = 'sh "$HOME/.cache/wallust/hypr-borders.sh"'
+hypr-borders = 'sh "$HOME/.cache/wallust/hypr-borders.sh"'
