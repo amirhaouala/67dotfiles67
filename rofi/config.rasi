@@ -93,3 +93,5 @@ element-text {
     vertical-align:              0.5;
     font:                        "JetBrainsMono Nerd Font SemiBold 11";
 }
+
+@import "~/.cache/wallust/rofi-wallpaper.rasi"

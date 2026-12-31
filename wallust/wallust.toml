@@ -14,5 +14,8 @@ hypr-borders = { template = 'hypr-borders.sh', target = '~/.cache/wallust/hypr-b
 # (the old .conf config, kept working in case you switch back to it)
 hyprland = { template = 'hyprland.conf', target = '~/.config/hypr/wallust/wallust-hyprland.conf' }
 
+# Override rofi's inputbar background-image with the active wallpaper.
+rofi-wallpaper = { template = 'rofi-wallpaper.rasi', target = '~/.cache/wallust/rofi-wallpaper.rasi' }
+
 [hooks]
 hypr-borders = 'sh "$HOME/.cache/wallust/hypr-borders.sh"'

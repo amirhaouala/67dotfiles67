@@ -1,0 +1,4 @@
+/* Updated by wallust when the wallpaper changes. */
+inputbar {
+    background-image: url("{{wallpaper}}", width);
+}
